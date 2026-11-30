@@ -10,8 +10,8 @@ CREATE_FSELF := $(OO_PS4_TOOLCHAIN)/bin/linux/create-fself
 
 BUILD_DIR := build
 OUTPUT_DIR := bin
-TARGET := $(OUTPUT_DIR)/NoahsModz_Rebuild.prx
-ELF := $(BUILD_DIR)/NoahsModz_Rebuild.elf
+TARGET := $(OUTPUT_DIR)/ShadyChillZone.prx
+ELF := $(BUILD_DIR)/ShadyChillZone.elf
 
 COMMON_DIR := $(ROOT)/common
 INCLUDE_DIR := $(ROOT)/include
@@ -86,7 +86,7 @@ $(TARGET): $(OBJECTS) | $(OUTPUT_DIR)
 
 	$(CREATE_FSELF) \
 		-in=$(ELF) \
-		-out=$(BUILD_DIR)/NoahsModz_Rebuild.oelf \
+		-out=$(BUILD_DIR)/ShadyChillZone.oelf \
 		--lib=$(TARGET) \
 		--paid 0x3800000000000011
 
