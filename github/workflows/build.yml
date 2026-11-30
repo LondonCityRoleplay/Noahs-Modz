@@ -31,7 +31,7 @@ jobs:
         run: cmake --build build --parallel
 
   ps4-plugin-build:
-    name: PS4 GoldHEN Plugin Build
+    name: Original PS4 GoldHEN Plugin Build
     runs-on: ubuntu-latest
 
     steps:
@@ -55,7 +55,6 @@ jobs:
           curl -L \
             https://github.com/illusion0001/OpenOrbis-PS4-Toolchain/releases/latest/download/toolchain.tar.gz \
             -o "$GITHUB_WORKSPACE/toolchain.tar.gz"
-
           tar -xzf "$GITHUB_WORKSPACE/toolchain.tar.gz" \
             -C "$GITHUB_WORKSPACE/toolchain"
 
@@ -77,20 +76,20 @@ jobs:
         run: |
           make -C "$GITHUB_WORKSPACE/ps4"
 
-      - name: Build PS4 Rebuild
+      - name: Build Isolated PS4 Rebuild
         run: |
           make -C "$GITHUB_WORKSPACE/ps4-rebuild"
 
       - name: Upload Original PS4 Plugin
         uses: actions/upload-artifact@v4
         with:
-          name: Noahs-Modz-Original-PS4
+          name: Noahs-Modz-PS4-Original
           path: ps4/bin/NoahsModz.prx
           if-no-files-found: error
 
-      - name: Upload Rebuilt PS4 Plugin
+      - name: Upload Isolated PS4 Rebuild
         uses: actions/upload-artifact@v4
         with:
-          name: Noahs-Modz-Rebuild-PS4
+          name: Noahs-Modz-PS4-Rebuild
           path: ps4-rebuild/bin/NoahsModz_Rebuild.prx
           if-no-files-found: error
