@@ -1,5 +1,5 @@
 
-name: Noah's Modz Build
+name: Shady Chill Zone Build
 
 on:
   push:
@@ -31,11 +31,11 @@ jobs:
         run: cmake --build build --parallel
 
   ps4-plugin-build:
-    name: Original PS4 GoldHEN Plugin Build
+    name: PS4 GoldHEN Plugin Build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Noah's Modz
+      - name: Checkout Shady Chill Zone
         uses: actions/checkout@v4
 
       - name: Checkout GoldHEN SDK
@@ -76,7 +76,7 @@ jobs:
         run: |
           make -C "$GITHUB_WORKSPACE/ps4"
 
-      - name: Build Isolated PS4 Rebuild
+      - name: Build Shady Chill Zone
         run: |
           make -C "$GITHUB_WORKSPACE/ps4-rebuild"
 
@@ -87,9 +87,9 @@ jobs:
           path: ps4/bin/NoahsModz.prx
           if-no-files-found: error
 
-      - name: Upload Isolated PS4 Rebuild
+      - name: Upload Shady Chill Zone
         uses: actions/upload-artifact@v4
         with:
-          name: Noahs-Modz-PS4-Rebuild
-          path: ps4-rebuild/bin/NoahsModz_Rebuild.prx
+          name: Shady-Chill-Zone-PS4
+          path: ps4-rebuild/bin/ShadyChillZone.prx
           if-no-files-found: error
