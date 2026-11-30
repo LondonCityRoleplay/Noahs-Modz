@@ -3,9 +3,9 @@
 
 #include "plugin_common.h"
 
-attr_public const char *g_pluginName = "Noah's Modz";
+attr_public const char *g_pluginName = "Shady Chill Zone";
 attr_public const char *g_pluginDesc = "GTA V Story Mode Only";
-attr_public const char *g_pluginAuth = "Noah's Modz";
+attr_public const char *g_pluginAuth = "Shady Chill Zone";
 attr_public uint32_t g_pluginVersion = 0x00000100;
 
 static int g_pluginLoaded = 0;
@@ -22,11 +22,11 @@ int32_t attr_public plugin_load(
         return 0;
     }
 
-    final_printf("[Noah's Modz] Rebuild initialising\n");
+    final_printf("[Shady Chill Zone] Rebuild initialising\n");
 
     g_pluginLoaded = 1;
 
-    final_printf("[Noah's Modz] Rebuild loaded successfully\n");
+    final_printf("[Shady Chill Zone] Rebuild loaded successfully\n");
 
     return 0;
 }
@@ -43,11 +43,11 @@ int32_t attr_public plugin_unload(
         return 0;
     }
 
-    final_printf("[Noah's Modz] Rebuild shutting down\n");
+    final_printf("[Shady Chill Zone] Rebuild shutting down\n");
 
     g_pluginLoaded = 0;
 
-    final_printf("[Noah's Modz] Rebuild unloaded successfully\n");
+    final_printf("[Shady Chill Zone] Rebuild unloaded successfully\n");
 
     return 0;
 }
